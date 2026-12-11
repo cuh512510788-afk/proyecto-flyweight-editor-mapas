@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="690" viewBox="0 0 1120 690">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #1e293b; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .pkg { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 6,4; }
+      .pkg-label { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #334155; }
+      .box { fill: #ffffff; stroke: #1e3a8a; stroke-width: 1.8; }
+      .box-header { fill: #1e3a8a; }
+      .box-header-iface { fill: #0f766e; }
+      .box-header-fw { fill: #4338ca; }
+      .class-name { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #ffffff; }
+      .stereotype { font-family: Arial, sans-serif; font-size: 11px; font-style: italic; fill: #e2e8f0; }
+      .member { font-family: Consolas, monospace; font-size: 11px; fill: #1e293b; }
+      .rel-label { font-family: Arial, sans-serif; font-size: 11px; fill: #334155; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155" />
+    </marker>
+    <marker id="impl" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L11,6 L0,12 z" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="690" fill="#f1f5f9"/>
+  <text x="30" y="36" class="title">Diagrama de Clases UML — Patrón Flyweight (Editor de Mapas / Videojuego)</text>
+  <text x="30" y="56" class="subtitle">Paquete base: mx.com.cuh.mapas | Estado intrínseco compartido en fábrica y estado extrínseco por ubicación</text>
+
+  <!-- Paquete Flyweight -->
+  <rect x="30" y="85" width="660" height="565" rx="8" class="pkg"/>
+  <text x="45" y="107" class="pkg-label">paquete: flyweight (Estado intrínseco compartido y caché)</text>
+
+  <rect x="60" y="128" width="285" height="125" rx="4" class="box"/>
+  <rect x="60" y="128" width="285" height="36" rx="4" class="box-header-iface"/>
+  <text x="202" y="142" text-anchor="middle" class="stereotype">&lt;&lt;Flyweight&gt;&gt;</text>
+  <text x="202" y="157" text-anchor="middle" class="class-name">TipoElementoMapa</text>
+  <text x="72" y="188" class="member">+ renderizar(x, y, capa): void</text>
+  <text x="72" y="208" class="member">+ getClaveTipo(): String</text>
+
+  <rect x="385" y="128" width="280" height="165" rx="4" class="box"/>
+  <rect x="385" y="128" width="280" height="36" rx="4" class="box-header"/>
+  <text x="525" y="142" text-anchor="middle" class="stereotype">&lt;&lt;FlyweightFactory&gt;&gt;</text>
+  <text x="525" y="157" text-anchor="middle" class="class-name">FabricaTiposElementoMapa</text>
+  <text x="397" y="186" class="member">- cachePorTipo: Map&lt;String, ...&gt;</text>
+  <line x1="385" y1="198" x2="665" y2="198" stroke="#cbd5e1"/>
+  <text x="397" y="220" class="member">+ obtenerTipoElemento(tipo, tex, col)</text>
+  <text x="397" y="240" class="member">+ totalTiposEnCache(): int</text>
+
+  <rect x="60" y="345" width="380" height="260" rx="4" class="box"/>
+  <rect x="60" y="345" width="380" height="38" rx="4" class="box-header-fw"/>
+  <text x="250" y="360" text-anchor="middle" class="stereotype">&lt;&lt;ConcreteFlyweight (Intrínseco)&gt;&gt;</text>
+  <text x="250" y="376" text-anchor="middle" class="class-name">TipoElementoMapaConcreto</text>
+  <text x="72" y="405" class="member">- tipo: String</text>
+  <text x="72" y="423" class="member">- textura: String</text>
+  <text x="72" y="441" class="member">- colorBase: String</text>
+  <text x="72" y="459" class="member">- firmaMallaCompartida: String</text>
+  <line x1="60" y1="473" x2="440" y2="473" stroke="#cbd5e1"/>
+  <text x="72" y="495" class="member">+ renderizar(posicionX, posicionY, capa): void</text>
+  <text x="72" y="515" class="member">+ getClaveTipo(): String</text>
+
+  <!-- Paquete Contexto -->
+  <rect x="730" y="85" width="360" height="565" rx="8" class="pkg"/>
+  <text x="745" y="107" class="pkg-label">paquete: contexto (Estado extrínseco y escena)</text>
+
+  <rect x="755" y="128" width="310" height="190" rx="4" class="box"/>
+  <rect x="755" y="128" width="310" height="36" rx="4" class="box-header"/>
+  <text x="910" y="142" text-anchor="middle" class="stereotype">&lt;&lt;Contexto (Extrínseco)&gt;&gt;</text>
+  <text x="910" y="157" text-anchor="middle" class="class-name">ElementoUbicadoMapa</text>
+  <text x="767" y="186" class="member">- posicionX: int</text>
+  <text x="767" y="204" class="member">- posicionY: int</text>
+  <text x="767" y="222" class="member">- capaMapa: String</text>
+  <text x="767" y="240" class="member">- tipoElemento: TipoElementoMapa</text>
+  <line x1="755" y1="252" x2="1065" y2="252" stroke="#cbd5e1"/>
+  <text x="767" y="274" class="member">+ dibujar(): void</text>
+
+  <rect x="755" y="370" width="310" height="185" rx="4" class="box"/>
+  <rect x="755" y="370" width="310" height="36" rx="4" class="box-header"/>
+  <text x="910" y="384" text-anchor="middle" class="stereotype">&lt;&lt;Cliente&gt;&gt;</text>
+  <text x="910" y="399" text-anchor="middle" class="class-name">EditorMapaJuego</text>
+  <text x="767" y="428" class="member">- fabrica: FabricaTiposElementoMapa</text>
+  <text x="767" y="446" class="member">- elementosEnMapa: List&lt;...&gt;</text>
+  <line x1="755" y1="458" x2="1065" y2="458" stroke="#cbd5e1"/>
+  <text x="767" y="480" class="member">+ colocarElemento(tipo, tex, col, x, y, capa)</text>
+  <text x="767" y="500" class="member">+ renderizarEscena(): void</text>
+
+  <!-- Relaciones -->
+  <line x1="202" y1="345" x2="202" y2="253" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#impl)"/>
+  <line x1="525" y1="293" x2="365" y2="345" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="455" y="315" class="rel-label">crea / cachea</text>
+
+  <line x1="755" y1="210" x2="345" y2="210" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="505" y="102" class="rel-label">referencia compartida</text>
+
+  <line x1="910" y1="370" x2="910" y2="318" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="755" y1="420" x2="665" y2="250" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>
